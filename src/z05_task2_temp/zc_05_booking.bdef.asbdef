@@ -1,0 +1,42 @@
+managed implementation in class zcl_zc_05_booking unique; // Class name may need adjustment
+strict ( 2 );
+
+define behavior for ZC_05_BOOKING
+alias BookingEntity
+lock master
+authorization master ( none )
+etag master LastChangedAt
+persistent table /dmo/booking
+{
+
+  field ( readonly ) booking_id, TravelId,
+                     BeginDate, EndDate, BookingFee,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt;
+
+  create;
+  update;
+  delete;
+  action cancel result [1] $self;
+  action create result [1] $self;
+
+  mapping for /dmo/booking
+  {
+    booking_id     = booking_id;
+    TravelId       = travel_id;
+    CreatedAt      = booking_date;
+    CustomerId     = customer_id;
+    CarrierId      = carrier_id;
+    ConnectionId   = connection_id;
+    FlightDate     = flight_date;
+    Price          = flight_price;
+    CurrencyCode   = currency_code;
+  }
+
+  mapping for /dmo/travel
+  {
+    AgencyId = agency_id;
+    BeginDate = begin_date;
+
+  }
+
+}

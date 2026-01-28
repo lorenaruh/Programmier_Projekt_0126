@@ -1,0 +1,48 @@
+@Metadata.layer: #CUSTOMER
+
+@UI.headerInfo : { typeName: 'Booking',
+                   typeNamePlural: 'Bookings' ,
+                   title.value: 'CustomerName',
+                   description.value: 'CustomerId' }
+                   
+annotate entity ZC_05_Booking2
+  with 
+{
+   @UI.facet: [ { position: 10, targetQualifier: 'Bookings', label: 'Booking Data', type: #FIELDGROUP_REFERENCE },
+               { position: 20, targetQualifier: 'Admin',  label: 'Administrative Data', type: #FIELDGROUP_REFERENCE }]
+
+  @Search.defaultSearchElement: true
+  @UI.lineItem: [ { position: 10 } ]
+  @UI.fieldGroup: [ { position: 10, qualifier: 'Admin' } ]
+  @UI.selectionField: [{ position: 10 }]
+  CustomerId;
+
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.fieldGroup: [ { position: 20, qualifier: 'Admin' } ]
+  TravelId;
+
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.fieldGroup: [ { position: 30, qualifier: 'Admin' } ]
+  BookingId;
+
+
+  @UI.lineItem: [ { position:40 } ]
+  @UI.fieldGroup: [ { position: 40, qualifier: 'Admin' } ]
+  BookingDate;
+
+  @UI.fieldGroup: [ { position: 10, qualifier: 'Bookings' } ]
+  CarrierId;
+
+  @UI.fieldGroup: [ { position: 50, qualifier: 'Bookings' } ]
+  ConnectionId;
+
+  @UI.fieldGroup: [ { position: 60, qualifier: 'Bookings' } ]
+  FlightDate;
+
+  @UI.fieldGroup: [ { position: 70, qualifier: 'Bookings' } ]
+  FlightPrice;
+
+  @UI.hidden: true
+  CurrencyCode;
+  
+}

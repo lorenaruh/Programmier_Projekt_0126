@@ -1,0 +1,5 @@
+@EndUserText.label: 'Flights'
+define service ZUI_05_FLIGHTS2 {
+  expose ZC_05_Flights2;
+  expose ZC_05_Booking2;
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'bookings'
+define service ZUI_05_BOOKING {
+  expose ZC_05_BOOKING;
+}

@@ -1,0 +1,99 @@
+@Metadata.layer: #CUSTOMER
+
+@UI.headerInfo : { typeName: 'Flight',
+                   typeNamePlural: 'Flights' ,
+                   title.value: 'FlightName',
+                   description.value: 'AirportToId' }
+
+annotate entity ZC_05_Flights2 with
+
+{
+  /* Facets */
+
+  @UI.facet: [ { position: 10, targetQualifier: 'Flight', label: 'Flight Data',         type: #FIELDGROUP_REFERENCE },
+               { position: 20, targetElement: '_Bookings', label: 'Bookings', type: #LINEITEM_REFERENCE },
+               { position: 30, targetQualifier: 'Admin',  label: 'Administrative Data', type: #FIELDGROUP_REFERENCE }]
+
+
+  @UI.fieldGroup: [ { position: 10, qualifier: 'Flight' } ]
+  @UI.lineItem: [ { position: 10 } ]
+  @UI.selectionField: [{ position: 10 }]
+  CarrierId;
+
+  @UI.fieldGroup: [ { position: 20, qualifier: 'Flight' } ]
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.selectionField: [{ position: 20 }]
+  ConnectionId;
+
+  @UI.fieldGroup: [ { position: 30, qualifier: 'Flight' } ]
+  @UI.lineItem: [ { position: 30 } ]
+  AirportFromId;
+
+  @UI.fieldGroup: [ { position: 40, qualifier: 'Flight' } ]
+  @UI.lineItem: [ { position: 40 } ]
+  AirportToId;
+  
+//  @UI.lineItem: [{ position : 35 }]
+//  @UI.fieldGroup: [{ position: 35, qualifier: 'Admin' }]
+//  _Bookings.CustomerName;
+
+  @UI.fieldGroup: [ { position: 100, qualifier: 'Flight' } ]
+  @UI.lineItem: [ { position: 50 } ]
+  @UI.selectionField: [{ position: 30 }]
+  FlightDate;
+
+  @UI.fieldGroup: [ { position: 80, qualifier: 'Flight' } ]
+  @UI.lineItem: [ { position: 60 } ]
+  DepartureTime;
+
+  @UI.fieldGroup: [ { position: 70, qualifier: 'Flight' } ]
+  @UI.lineItem: [ { position: 70 } ]
+  ArrivalTime;
+
+  @UI.fieldGroup: [ { position: 40, qualifier: 'Admin', label: 'Available Seats', criticality: 'AvailabilityCriticality' , criticalityRepresentation: #WITHOUT_ICON } ]
+  @UI.lineItem: [ { position: 80, label: 'Available Seats', criticality: 'AvailabilityCriticality', criticalityRepresentation: #WITHOUT_ICON} ]
+  AvailableSeats;
+
+  @UI.fieldGroup: [ { position: 50, qualifier: 'Admin', label: 'Occupancy Percentage', criticalityRepresentation: #WITHOUT_ICON } ]
+  @UI.lineItem: [ { position: 90, label: 'Occupancy Percentage', criticalityRepresentation: #WITHOUT_ICON} ]
+  OccupancyPercentage;
+
+
+  //FlightName;
+
+
+  /* Object Page */
+
+  @UI.fieldGroup: [ { position: 110, qualifier: 'Flight' } ]
+  Price;
+  
+  @UI.fieldGroup: [ { position: 120, qualifier: 'Flight', label: 'Flight Distance', criticality: 'DistanceUnit' } ]
+  TotalDistance;
+  
+    /* Für später, bitte nicht löschen! */
+//  @UI.fieldGroup: [ { position: 120, qualifier: 'Flight', label: 'Flight Time', criticality: 'FlightUnit' } ]
+//  TotalFlightTime;
+
+  @UI.fieldGroup: [ { position: 10, qualifier: 'Admin' } ]
+  PlaneTypeId;
+
+  @UI.fieldGroup: [ { position: 20, qualifier: 'Admin' } ]
+  SeatsMax;
+
+  @UI.fieldGroup: [ { position: 30, qualifier: 'Admin' } ]
+  SeatsOccupied;
+  
+  @UI.hidden: true
+  DistanceUnit;
+
+//  @UI.hidden: true
+//  occupancycriticality;
+
+  @UI.hidden: true
+  AvailabilityCriticality;
+
+  @UI.fieldGroup: [ { position: 900, qualifier: 'Admin', hidden: true } ]
+  CurrencyCode;
+
+
+}

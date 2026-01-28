@@ -1,0 +1,32 @@
+@Metadata.layer: #CUSTOMER
+annotate entity ZC_05_connection
+  with 
+{
+  @UI.lineItem: [{ position: 10 }]
+  CarrierId;
+
+  @UI.lineItem: [{ position: 20 }]
+  ConnectionId;
+  
+  @UI.lineItem: [{ position: 30 }]
+  flightdate;
+  
+  @UI.lineItem: [{ position: 40 }]
+  AirportFromId;
+  
+  @UI.lineItem: [{ position: 50 }]
+  AirportToId;
+  
+  @UI.lineItem: [{ position: 60 }]
+  DepartureTime;
+  
+  @UI.lineItem: [{ position: 70 }]
+  ArrivalTime;
+  
+  @UI.lineItem: [{ position: 80 }]
+  Distance;
+  
+  @UI.lineItem: [{ position: 90 }]
+  DistanceUnit;
+  
+}
