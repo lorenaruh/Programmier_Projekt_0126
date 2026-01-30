@@ -4,6 +4,9 @@
                    typeNamePlural: 'Bookings' ,
                    title.value: 'CustomerName',
                    description.value: 'CustomerId' }
+             
+//@Search.searchable: true                   
+                   
                    
 annotate entity ZC_05_Booking2
   with 

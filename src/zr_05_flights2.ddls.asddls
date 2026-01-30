@@ -42,17 +42,17 @@ define root view entity ZR_05_Flights2
 
       SeatsMax - SeatsOccupied                                                                    as AvailableSeats,
 
-      case when SeatsMax - SeatsOccupied = 1 then 1
+      case when SeatsMax - SeatsOccupied < 10 then 1
            else 0
       end                                                                                         as AvailabilityCriticality,
 
       concat(cast(division(SeatsOccupied * 100, SeatsMax, 2) as abap.char(16)), '%')              as OccupancyPercentage,
 
-//      case when division(SeatsOccupied * 100, SeatsMax, 2) > 90 then 1
-//                   when division(SeatsOccupied * 100, SeatsMax, 2) > 75 then 2
-//                   when division(SeatsOccupied * 100, SeatsMax, 2) > 0 then 3
-//                   else 0
-//      end                                                                                         as OccupancyCriticality,
+      case when division(SeatsOccupied * 100, SeatsMax, 2) = 100 then 1
+                   when division(SeatsOccupied * 100, SeatsMax, 2) > 75 then 2
+                   when division(SeatsOccupied * 100, SeatsMax, 2) > 0 then 3
+                   else 0
+      end                                                                                         as OccupancyCriticality,
 
       concat_with_space(cast(CarrierId as abap.char(16)), cast(ConnectionId as abap.char(16)), 1) as FlightName,
 

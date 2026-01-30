@@ -4,7 +4,7 @@
                    typeNamePlural: 'Flights' ,
                    title.value: 'FlightName',
                    description.value: 'AirportToId' }
-
+ @UI.lineItem: [{ criticality: 'AvailabilityCriticality' }]
 annotate entity ZC_05_Flights2 with
 
 {
@@ -50,12 +50,12 @@ annotate entity ZC_05_Flights2 with
   @UI.lineItem: [ { position: 70 } ]
   ArrivalTime;
 
-  @UI.fieldGroup: [ { position: 40, qualifier: 'Admin', label: 'Available Seats', criticality: 'AvailabilityCriticality' , criticalityRepresentation: #WITHOUT_ICON } ]
-  @UI.lineItem: [ { position: 80, label: 'Available Seats', criticality: 'AvailabilityCriticality', criticalityRepresentation: #WITHOUT_ICON} ]
+  @UI.fieldGroup: [ { position: 40, qualifier: 'Admin', label: 'Available Seats', criticalityRepresentation: #WITHOUT_ICON } ]
+  @UI.lineItem: [ { position: 80, label: 'Available Seats', criticalityRepresentation: #WITHOUT_ICON} ]
   AvailableSeats;
 
   @UI.fieldGroup: [ { position: 50, qualifier: 'Admin', label: 'Occupancy Percentage', criticalityRepresentation: #WITHOUT_ICON } ]
-  @UI.lineItem: [ { position: 90, label: 'Occupancy Percentage', criticalityRepresentation: #WITHOUT_ICON} ]
+  @UI.lineItem: [ { position: 90, label: 'Occupancy Percentage', criticality: 'OccupancyCriticality' } ]
   OccupancyPercentage;
 
 
@@ -87,8 +87,8 @@ annotate entity ZC_05_Flights2 with
   @UI.hidden: true
   DistanceUnit;
 
-//  @UI.hidden: true
-//  occupancycriticality;
+  @UI.hidden: true
+  OccupancyCriticality;
 
   @UI.hidden: true
   AvailabilityCriticality;

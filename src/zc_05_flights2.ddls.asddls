@@ -29,7 +29,7 @@ define root view entity ZC_05_Flights2
       SeatsMax,
       SeatsOccupied,
       OccupancyPercentage,
-//      OccupancyCriticality,
+      OccupancyCriticality,
       AirportFromId,
       AirportToId,
       DepartureTime,
