@@ -9,7 +9,7 @@ annotate entity ZC_05_Booking2
   with 
 {
    @UI.facet: [ { position: 10, targetQualifier: 'Bookings', label: 'Booking Data', type: #FIELDGROUP_REFERENCE },
-               { position: 20, targetQualifier: 'Admin',  label: 'Administrative Data', type: #FIELDGROUP_REFERENCE }]
+               { position: 20, targetQualifier: 'Admin',  label: 'Customer Data', type: #FIELDGROUP_REFERENCE }]
 
   @Search.defaultSearchElement: true
   @UI.lineItem: [ { position: 10 } ]
@@ -42,7 +42,8 @@ annotate entity ZC_05_Booking2
   @UI.fieldGroup: [ { position: 70, qualifier: 'Bookings' } ]
   FlightPrice;
 
-  @UI.hidden: true
+//  @UI.fieldGroup: [{ position: 80, qualifier: 'Bookings' }]
+  @UI.hidden: false
   CurrencyCode;
   
 }

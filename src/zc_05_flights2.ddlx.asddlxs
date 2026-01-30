@@ -12,7 +12,7 @@ annotate entity ZC_05_Flights2 with
 
   @UI.facet: [ { position: 10, targetQualifier: 'Flight', label: 'Flight Data',         type: #FIELDGROUP_REFERENCE },
                { position: 20, targetElement: '_Bookings', label: 'Bookings', type: #LINEITEM_REFERENCE },
-               { position: 30, targetQualifier: 'Admin',  label: 'Administrative Data', type: #FIELDGROUP_REFERENCE }]
+               { position: 30, targetQualifier: 'Admin',  label: 'Plane Information', type: #FIELDGROUP_REFERENCE }]
 
 
   @UI.fieldGroup: [ { position: 10, qualifier: 'Flight' } ]
@@ -37,7 +37,7 @@ annotate entity ZC_05_Flights2 with
 //  @UI.fieldGroup: [{ position: 35, qualifier: 'Admin' }]
 //  _Bookings.CustomerName;
 
-  @UI.fieldGroup: [ { position: 100, qualifier: 'Flight' } ]
+  @UI.fieldGroup: [ { position: 107, qualifier: 'Flight' } ]
   @UI.lineItem: [ { position: 50 } ]
   @UI.selectionField: [{ position: 30 }]
   FlightDate;
@@ -63,16 +63,17 @@ annotate entity ZC_05_Flights2 with
 
 
   /* Object Page */
-
-  @UI.fieldGroup: [ { position: 110, qualifier: 'Flight' } ]
-  Price;
+  
+  @UI.lineItem: [{ position : 45 }]
+  @UI.fieldGroup: [ { position: 110, qualifier: 'Flight', label : 'Price in EUR' } ]
+  PriceEUR;
+  
+  @UI.lineItem: [{ position : 46 }]
+  @UI.fieldGroup: [ { position: 105, qualifier: 'Flight', label : 'Price in USD' } ]
+  PriceUSD;
   
   @UI.fieldGroup: [ { position: 120, qualifier: 'Flight', label: 'Flight Distance', criticality: 'DistanceUnit' } ]
   TotalDistance;
-  
-    /* Für später, bitte nicht löschen! */
-//  @UI.fieldGroup: [ { position: 120, qualifier: 'Flight', label: 'Flight Time', criticality: 'FlightUnit' } ]
-//  TotalFlightTime;
 
   @UI.fieldGroup: [ { position: 10, qualifier: 'Admin' } ]
   PlaneTypeId;
@@ -94,6 +95,8 @@ annotate entity ZC_05_Flights2 with
 
   @UI.fieldGroup: [ { position: 900, qualifier: 'Admin', hidden: true } ]
   CurrencyCode;
+  
+  
 
 
 }

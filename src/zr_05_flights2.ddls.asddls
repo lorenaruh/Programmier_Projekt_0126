@@ -6,6 +6,7 @@
 
 define root view entity ZR_05_Flights2
   as select from ZI_04_Flight1
+  association to zdb_05_currency   as _Currency   on $projection.FlightDate = _Currency.date_
 
   association [1..1] to ZR_05_Connection as _Connection on  $projection.CarrierId    = _Connection.CarrierId
                                                          and $projection.ConnectionId = _Connection.ConnectionId
@@ -19,7 +20,21 @@ define root view entity ZR_05_Flights2
   key CarrierId,
   key ConnectionId,
   key FlightDate,
-      Price,
+  
+  cast(Price as abap.dec(15,2)) as Price,
+    case lower(CurrencyCode)
+        when 'usd' then division(cast(Price as abap.dec(15,2)), _Currency.usd, 2)
+        when 'jpy' then division(cast(Price as abap.dec(15,2)), _Currency.jpy, 2)
+        when 'sgd' then division(cast(Price as abap.dec(15,2)),  _Currency.sgd, 2)
+        else cast(Price as abap.dec(15,2))
+    end as PriceEUR,
+    
+    case lower(CurrencyCode)
+        when 'eur' then round(cast(Price as abap.dec(15,2)) * _Currency.usd, 2)
+        when 'jpy' then round(cast(Price as abap.dec(15,2)) / _Currency.jpy * _Currency.usd, 2)
+        when 'sgd' then round(cast(Price as abap.dec(15,2)) / _Currency.sgd * _Currency.usd, 2)
+        else cast(Price as abap.dec(15,2))
+    end as PriceUSD,
       CurrencyCode,
       PlaneTypeId,
       SeatsMax,

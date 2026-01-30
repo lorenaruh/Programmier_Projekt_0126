@@ -40,6 +40,8 @@ define root view entity ZC_05_Flights2
       AvailableSeats,
       AvailabilityCriticality,
       TotalDistance,
+      PriceEUR,
+      PriceUSD,
   
       
       _Bookings : redirected to composition child ZC_05_Booking2

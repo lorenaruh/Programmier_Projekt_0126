@@ -1,3 +1,23 @@
+CLASS lhc_booking DEFINITION INHERITING FROM cl_abap_behavior_handler.
+
+  PRIVATE SECTION.
+
+    METHODS CancelTravel FOR MODIFY
+      IMPORTING keys FOR ACTION Booking~CancelTravel RESULT result.
+
+ENDCLASS.
+
+CLASS lhc_booking IMPLEMENTATION.
+
+*  METHOD get_instance_authorizations.
+*  ENDMETHOD.
+
+  METHOD CancelTravel.
+
+  ENDMETHOD.
+
+ENDCLASS.
+
 CLASS lhc_Flight DEFINITION INHERITING FROM cl_abap_behavior_handler.
   PRIVATE SECTION.
 

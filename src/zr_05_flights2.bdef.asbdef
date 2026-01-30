@@ -40,9 +40,10 @@ authorization dependent by _Flight
 {
   update;
   delete;
-  field ( readonly ) TravelId, BookingId, CarrierId, ConnectionId, FlightDate;
-  field ( mandatory: create ) FlightPrice;
+  field ( readonly : update ) TravelId, BookingId, CarrierId, ConnectionId, FlightDate;
+  field ( mandatory: create ) FlightPrice, TravelId, BookingId, BookingDate, CurrencyCode;
   association _Flight;
+  action CancelTravel result [1] $self;
 
   mapping for /dmo/booking
     {

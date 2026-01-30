@@ -1,4 +1,0 @@
-@EndUserText.label: 'Flights'
-define service ZUI_05_flights {
-  expose ZC_05_flights;
-}
