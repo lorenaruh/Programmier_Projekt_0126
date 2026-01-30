@@ -3,9 +3,9 @@ strict ( 2 );
 
 define behavior for ZC_05_Flights2 alias Flight
 {
-  use create;
+//  use create;
   use update;
-  use delete;
+//  use delete;
 
   use association _Bookings { create; }
 }

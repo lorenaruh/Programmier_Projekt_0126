@@ -10,7 +10,7 @@ persistent table /dmo/booking
 {
 
   field ( readonly ) booking_id, TravelId,
-                     BeginDate, EndDate, BookingFee,
+                     BeginDate, EndDate, BookingFee, OccupancyPercentage,
                      CreatedBy, CreatedAt, LastChangedBy, LastChangedAt;
 
   create;

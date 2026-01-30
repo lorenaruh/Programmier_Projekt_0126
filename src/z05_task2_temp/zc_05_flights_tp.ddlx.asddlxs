@@ -35,7 +35,7 @@ annotate entity ZC_05_BOOKING with
   FlightDate;
   
   @UI.lineItem: [{ position : 40 }]
-  @UI.fieldGroup: [{ position: 60, qualifier: 'BookingDetails' }]
+  @UI.fieldGroup: [{ position: 60, qualifier: 'BookingDetails', label : 'Flight Price' }]
   Price;
   
   @UI.lineItem: [{ position : 50 }]

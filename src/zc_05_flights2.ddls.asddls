@@ -4,7 +4,7 @@
 
 @Metadata.allowExtensions: true
 
-@Search.searchable: true
+//@Search.searchable: true
 
 define root view entity ZC_05_Flights2
   provider contract transactional_query
@@ -12,15 +12,12 @@ define root view entity ZC_05_Flights2
 
 {
       @Search.defaultSearchElement: true
-//      @Search.fuzzinessThreshold: 0.7
   key CarrierId,
 
       @Search.defaultSearchElement: true
-//      @Search.fuzzinessThreshold: 0.7
   key ConnectionId,
 
       @Search.defaultSearchElement: true
-//      @Search.fuzzinessThreshold: 0.7
   key FlightDate,
 
       Price,
